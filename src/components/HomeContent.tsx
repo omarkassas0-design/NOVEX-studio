@@ -30,7 +30,7 @@ export default function HomeContent({projects,services,settings}:{projects:Proje
   </div></section>
   <section className="section" id="work" style={{background:"#f7f9fc"}}><div className="container">
    <div style={{display:"flex",justifyContent:"space-between",alignItems:"end",gap:20,flexWrap:"wrap"}}><div><div className="eyebrow">{ar?"أعمال مختارة":"Selected work"}</div><h2 style={{marginTop:14,marginBottom:0}}>{ar?"أفكار تحولت إلى واقع.":"Ideas made real."}</h2></div><p className="muted" style={{maxWidth:350,marginBottom:4}}>{ar?"مجموعة من التجارب والمنصات الرقمية التي نفذناها.":"A selection of digital experiences, products and platforms."}</p></div>
-   {projects.length?<div style={{display:"grid",gridTemplateColumns:"repeat(2,minmax(0,1fr))",gap:22,marginTop:36}}>{projects.map(p=><div className="card" key={p.id}>
+   {projects.length?<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,460px),1fr))",gap:22,marginTop:36}}>{projects.map(p=><div className="card" key={p.id}>
     <a href={`/work/${p.slug}`} style={{display:"block"}}>
      <div style={{height:170,background:"#f3f6fc",overflow:"hidden",display:"grid",placeItems:"center",padding:10}}>{p.cover_url?<img src={p.cover_url} alt={p.title} style={{width:"100%",height:"100%",objectFit:"contain"}}/>:<div style={{height:"100%",display:"grid",placeItems:"center",fontSize:28,fontWeight:900,color:"#1746C8"}}>NOVEX / {p.category}</div>}</div>
      <div style={{padding:16}}><div className="eyebrow">{ar?(p.category_ar||p.category):p.category}</div><h3 style={{fontSize:19,margin:"7px 0"}}>{ar?(p.title_ar||p.title):p.title}</h3><p className="muted" style={{fontSize:13,margin:0}}>{ar?(p.summary_ar||p.summary):p.summary}</p></div>
