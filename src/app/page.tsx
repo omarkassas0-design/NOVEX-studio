@@ -43,15 +43,16 @@ const stack = [
 ];
 const reveal = {hidden:{opacity:0,y:28},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1] as const}}};
 export default function Home(){
-  const [lang,setLang]=useState<Language>("en"),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>([]),[items,setItems]=useState<Service[]>(defaultServices as Service[]),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[notice,setNotice]=useState("");
+  const [lang,setLang]=useState<Language>("en"),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>([]),[items,setItems]=useState<Service[]>(defaultServices as Service[]),[faqRows,setFaqRows]=useState<any[]>([]),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[notice,setNotice]=useState("");
   const rtl=lang==="ar",c=copy[lang],reduceMotion=useReducedMotion();
   const {scrollYProgress}=useScroll();const visualY=useTransform(scrollYProgress,[0,1],[0,reduceMotion?0:100]);
   useEffect(()=>{document.documentElement.lang=lang;document.documentElement.dir=rtl?"rtl":"ltr"},[lang,rtl]);
   useEffect(()=>{const db=supabase();if(!db)return;let active=true;
     Promise.all([
       db.from("projects").select("id,slug,title,category,description,cover_image,live_url,content,featured,sort_order").eq("published",true).order("sort_order"),
-      db.from("services").select("id,name,name_ar,description,description_ar,active,sort_order").eq("active",true).order("sort_order")
-    ]).then(([p,s])=>{if(!active)return;if(p.data)setProjects(p.data as Project[]);if(s.data?.length)setItems(s.data as Service[])});
+      db.from("services").select("id,name,name_ar,description,description_ar,active,sort_order").eq("active",true).order("sort_order"),
+      db.from("faqs").select("id,question,answer,question_ar,answer_ar,active,sort_order").eq("active",true).order("sort_order")
+    ]).then(([p,s,f])=>{if(!active)return;if(p.data)setProjects(p.data as Project[]);if(s.data?.length)setItems(s.data as Service[]);if(f.data)setFaqRows(f.data)});
     return()=>{active=false};
   },[]);
   async function submit(e:React.FormEvent<HTMLFormElement>){
@@ -62,6 +63,7 @@ export default function Home(){
     if(error)setNotice(c.failed);else{setNotice(c.sent);form.reset()}setSending(false);
   }
   const serviceNames=items.length?items.map((s)=>rtl?s.name_ar||s.name:s.name):c.servicesFallback;
+  const faqItems: [string,string][]=faqRows.length?faqRows.map((row:any)=>[rtl?row.question_ar||row.question:row.question,rtl?row.answer_ar||row.answer:row.answer]):c.faqs;
   const navIds=["work","services","studio","stack","faq"];
   return <main className={rtl?"site rtl":"site"} dir={rtl?"rtl":"ltr"}>
     <motion.div className="scroll-progress" style={{scaleX:scrollYProgress,transformOrigin:rtl?"right":"left"}}/>
@@ -101,7 +103,7 @@ export default function Home(){
         "Next.js":"إطار عمل لبناء مواقع سريعة ومنظمة ومتوافقة مع محركات البحث.","React":"بناء واجهات مرنة وتفاعلية من مكونات قابلة لإعادة الاستخدام.","TypeScript":"رفع موثوقية الكود وتقليل الأخطاء أثناء التطوير.","Tailwind CSS":"نظام تنسيق متناسق ومتجاوب لواجهات المستخدم.","Supabase":"قاعدة بيانات ومصادقة وتخزين للمنتجات الرقمية.","Cloudflare":"استضافة وتوزيع التطبيقات على شبكة الحافة.","Framer Motion":"حركات وانتقالات مدروسة تدعم تجربة الاستخدام.","GitHub":"إدارة نسخ الكود والتعاون وسجل تطوير موثوق."
       } as Record<string,string>)[item.name]:item.desc}</p></motion.article>})}</div><p className="stack-note"><span>✳</span>{c.stackNote}</p>
     </div></section>
-    <section className="faq-section section-pad" id="faq"><div className="shell faq-layout"><motion.div variants={reveal} initial="hidden" whileInView="show" viewport={{once:true}}><span className="section-kicker">{c.faqLabel}</span><h2>{c.faqTitle}</h2></motion.div><div className="faq-list">{c.faqs.map(([q,a],i)=><div className={"faq-item "+(faq===i?"active":"")} key={q}><button onClick={()=>setFaq(faq===i?-1:i)} aria-expanded={faq===i}><span>{q}</span>{faq===i?<Minus/>:<Plus/>}</button><motion.div className="faq-answer" initial={false} animate={{height:faq===i?"auto":0,opacity:faq===i?1:0}} transition={{duration:.28}}><p>{a}</p></motion.div></div>)}</div></div></section>
+    <section className="faq-section section-pad" id="faq"><div className="shell faq-layout"><motion.div variants={reveal} initial="hidden" whileInView="show" viewport={{once:true}}><span className="section-kicker">{c.faqLabel}</span><h2>{c.faqTitle}</h2></motion.div><div className="faq-list">{faqItems.map(([q,a],i)=><div className={"faq-item "+(faq===i?"active":"")} key={q}><button onClick={()=>setFaq(faq===i?-1:i)} aria-expanded={faq===i}><span>{q}</span>{faq===i?<Minus/>:<Plus/>}</button><motion.div className="faq-answer" initial={false} animate={{height:faq===i?"auto":0,opacity:faq===i?1:0}} transition={{duration:.28}}><p>{a}</p></motion.div></div>)}</div></div></section>
     <section className="contact-section" id="contact"><div className="shell contact-layout"><motion.div className="contact-copy" variants={{show:{transition:{staggerChildren:.12}}}} initial="hidden" whileInView="show" viewport={{once:true}}><motion.span className="section-kicker" variants={reveal}>{c.contactLabel}</motion.span><motion.h2 variants={reveal}>{c.contactTitle}</motion.h2><motion.p variants={reveal}>{c.contactText}</motion.p><motion.div className="contact-stamp" variants={reveal}>GOOD IDEAS<br/><b>DESERVE BETTER.</b></motion.div></motion.div>
       <motion.form className="contact-form" onSubmit={submit} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}><label>{c.name}<input name="name" required maxLength={120} autoComplete="name"/></label><label>{c.email}<input name="email" type="email" required maxLength={254} autoComplete="email"/></label><label>{c.company}<input name="company" maxLength={160} autoComplete="organization"/></label><label>{c.message}<textarea name="message" rows={3} required maxLength={5000}/></label><button className="send-btn" disabled={sending}>{sending?c.sending:c.send}<ArrowUpRight size={18}/></button>{notice&&<p className="form-notice" role="status">{notice}</p>}</motion.form>
     </div></section>
