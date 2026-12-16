@@ -1,20 +1,167 @@
 "use client";
-import {useState} from "react";
-import {ArrowUpRight,ArrowDownRight,Asterisk,Globe2,Layers3,MoveUpRight,Menu,X} from "lucide-react";
-const content={
-en:{links:["Expertise","Capabilities","Approach"],tag:"Independent digital studio · Working worldwide",hero:["Make your","next move","mean more."],intro:"We turn ambitious ideas into clear brands, powerful websites and digital experiences people remember.",cta:"Start a project",scroll:"Discover what we do",services:"01 / Expertise",sTitle:"Good work starts with",sAccent:"a clear point of view.",sIntro:"One connected team, from the first sharp question to the final pixel.",items:[["01","Brand & identity","Positioning, naming and visual systems that make your brand unmistakable."],["02","Websites & digital","High-performing websites and products, built around people and real goals."],["03","Growth & content","Campaigns and creative systems that turn attention into momentum."]],cap:"02 / Capabilities",capTitle:"Built to move",capAccent:"business forward.",caps:[["Brand worlds","A distinct voice. A recognisable visual language.","BRAND"],["Digital flagships","A website that earns attention and turns it into action.","DIGITAL"],["Growth engines","Creative systems that keep your brand moving.","GROWTH"]],approach:"03 / How we work",aTitle:"Small team.",aAccent:"Clear thinking. Better outcomes.",steps:[["Listen","We understand your business, audience and ambition before making anything."],["Define","We find the sharpest opportunity and build a plan around what matters."],["Create","Strategy becomes a distinctive identity and a digital experience with purpose."],["Move","We launch, learn and improve. We don't disappear after delivery."]],contact:"04 / Your next move",cTitle:"Have a good",cAccent:"problem to solve?",cText:"Tell us what you're building. We'll bring curiosity, clarity and a point of view.",email:"Your email",brief:"A little about the project",send:"Send your brief",footer:"Independent by nature. Connected by design.",rights:"© 2026 NOVEX Studio. All rights reserved."},
-ar:{links:["خبراتنا","قدراتنا","منهجيتنا"],tag:"استوديو رقمي مستقل · نعمل مع العالم",hero:["خطوتك","القادمة","تستحق أكثر."],intro:"نحوّل الأفكار الطموحة إلى علامات تجارية واضحة ومواقع قوية وتجارب رقمية تبقى في الذاكرة.",cta:"ابدأ مشروعك",scroll:"اكتشف ما نقدمه",services:"01 / خبراتنا",sTitle:"كل عمل مميز يبدأ من",sAccent:"رؤية واضحة.",sIntro:"فريق واحد متكامل، من أول سؤال ذكي حتى آخر تفصيل.",items:[["01","العلامة والهوية","تموضع العلامة والتسمية والأنظمة البصرية التي تصنع حضوراً لا يُنسى."],["02","المواقع والحلول الرقمية","مواقع ومنتجات رقمية سريعة، مصممة حول الناس وأهداف العمل."],["03","النمو والمحتوى","حملات وأنظمة إبداعية تحوّل الاهتمام إلى نمو حقيقي."]],cap:"02 / قدراتنا",capTitle:"نصنع ما يدفع",capAccent:"عملك إلى الأمام.",caps:[["عوالم العلامات","صوت واضح وهوية بصرية يصعب نسيانها.","هوية"],["واجهات رقمية","موقع يجذب الانتباه ويحوّله إلى تفاعل.","رقمي"],["محركات النمو","أنظمة إبداعية تحافظ على تطور علامتك.","نمو"]],approach:"03 / منهجيتنا",aTitle:"فريق صغير.",aAccent:"تفكير واضح. أثر أكبر.",steps:[["نفهم","نتعمق في عملك وجمهورك وطموحك قبل أن نصمم أي شيء."],["نحدد","نكتشف الفرصة الأهم ونبني خطة حول ما يصنع الفرق."],["نبتكر","نحوّل الاستراتيجية إلى هوية وتجربة رقمية ذات معنى."],["نطوّر","نطلق ونتعلم ونحسّن باستمرار — لا نختفي بعد التسليم."]],contact:"04 / خطوتك القادمة",cTitle:"لديك تحدٍ",cAccent:"يستحق حلاً أفضل؟",cText:"أخبرنا عما تعمل على بنائه. سنأتي بالفضول والوضوح والرؤية.",email:"بريدك الإلكتروني",brief:"حدثنا قليلاً عن المشروع",send:"أرسل تفاصيل مشروعك",footer:"مستقلون بطبيعتنا. مترابطون في تصميمنا.",rights:"© 2026 NOVEX Studio. جميع الحقوق محفوظة."}
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const copy = {
+  en: {
+    nav: ["What we do", "Selected focus", "Contact"],
+    eyebrow: "Independent creative & digital studio",
+    line1: "Make your",
+    line2: "mark.",
+    intro: "We build distinctive brands and digital experiences for businesses ready to move forward.",
+    work: "Let’s talk",
+    explore: "Explore what we do",
+    note: "CLARITY OVER NOISE. ALWAYS.",
+    servicesLabel: "01 — WHAT WE DO",
+    servicesTitle: "Good ideas deserve",
+    servicesAccent: "great execution.",
+    services: [
+      ["01", "Brand identity", "A clear identity people recognise, remember and trust."],
+      ["02", "Web design", "Beautiful, purposeful websites that turn visits into action."],
+      ["03", "Digital growth", "Creative content and campaigns built to move your business."],
+    ],
+    focusLabel: "02 — OUR POINT OF VIEW",
+    focusTitle: "Less noise.",
+    focusAccent: "More meaning.",
+    focusText: "No templates. No unnecessary complexity. Just thoughtful strategy, sharp design and digital work made to do its job.",
+    contactLabel: "03 — START SOMETHING",
+    contactTitle: "Have a project",
+    contactAccent: "in mind?",
+    contactText: "Tell us what you’re planning. We’ll take it from there.",
+    email: "Your email address",
+    brief: "A few words about your project",
+    send: "Send an enquiry",
+    footer: "Independent thinking. Intentional design.",
+    rights: "© 2026 NOVEX Studio",
+    back: "BACK TO TOP ↑",
+    mailNote: "Your email app will open with your message.",
+  },
+  ar: {
+    nav: ["ماذا نقدم", "رؤيتنا", "تواصل معنا"],
+    eyebrow: "استوديو إبداعي ورقمي مستقل",
+    line1: "اترك",
+    line2: "بصمتك.",
+    intro: "نبني هويات مميزة وتجارب رقمية للشركات التي تطمح إلى التقدم والاختلاف.",
+    work: "لنبدأ الحديث",
+    explore: "اكتشف خدماتنا",
+    note: "وضوح أكثر. ضجيج أقل.",
+    servicesLabel: "01 — ماذا نقدم",
+    servicesTitle: "الأفكار الجيدة تستحق",
+    servicesAccent: "تنفيذاً استثنائياً.",
+    services: [
+      ["01", "الهوية البصرية", "هوية واضحة يتعرف عليها الناس ويتذكرونها ويثقون بها."],
+      ["02", "تصميم المواقع", "مواقع جميلة وعملية تحوّل الزيارات إلى فرص حقيقية."],
+      ["03", "النمو الرقمي", "محتوى وحملات إبداعية تساعد عملك على التقدم."],
+    ],
+    focusLabel: "02 — رؤيتنا",
+    focusTitle: "ضجيج أقل.",
+    focusAccent: "قيمة أكبر.",
+    focusText: "لا قوالب مكررة ولا تعقيد بلا داعٍ. استراتيجية مدروسة، تصميم متقن، وعمل رقمي يؤدي غايته.",
+    contactLabel: "03 — لنبدأ شيئاً جديداً",
+    contactTitle: "هل لديك مشروع",
+    contactAccent: "في ذهنك؟",
+    contactText: "أخبرنا بما تخطط له، ودع الباقي علينا.",
+    email: "بريدك الإلكتروني",
+    brief: "حدثنا باختصار عن مشروعك",
+    send: "إرسال الاستفسار",
+    footer: "تفكير مستقل. تصميم له هدف.",
+    rights: "© 2026 NOVEX Studio",
+    back: "العودة للأعلى ↑",
+    mailNote: "سيفتح تطبيق البريد الإلكتروني مع رسالتك.",
+  },
 };
-export default function Home(){
-const [ar,setAr]=useState(false),[open,setOpen]=useState(false);const t=ar?content.ar:content.en;
-function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent("New project enquiry — NOVEX Studio");const body=encodeURIComponent("Email: "+f.get("email")+"\n\nProject: "+f.get("brief"));window.location.href="mailto:?subject="+subject+"&body="+body;}
-return <main dir={ar?"rtl":"ltr"} className={ar?"site rtl":"site"}>
-<header className="nav"><a className="logo" href="#">NOVEX<span>®</span></a><nav className={open?"links show":"links"}>{t.links.map((x,i)=><a key={x} href={["#expertise","#capabilities","#approach"][i]} onClick={()=>setOpen(false)}>{x}</a>)}</nav><div className="navright"><button className="lang" onClick={()=>setAr(!ar)}>{ar?"EN":"عربي"}</button><a className="navbutton" href="#contact">{t.cta}<ArrowUpRight size={15}/></a><button className="hamb" aria-label="Toggle menu" onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button></div></header>
-<section className="hero"><div className="hero-meta"><span><i/> {t.tag}</span><small>Nº 001 — 026</small></div><div className="hero-layout"><div><h1>{t.hero.map((x,i)=><span className={i===1?"stroke":""} key={x}>{x}</span>)}</h1><p className="intro">{t.intro}</p><div className="actions"><a className="primary" href="#contact">{t.cta}<ArrowUpRight size={17}/></a><a className="underlink" href="#expertise">{t.scroll}<ArrowDownRight size={17}/></a></div></div><div className="art"><div className="orbit o1"/><div className="orbit o2"/><div className="core">N</div><b className="arttop">IDEAS INTO IMPACT</b><b className="artbottom">N / X — 26</b><i className="spark s1"/><i className="spark s2"/></div></div><div className="hero-foot"><span>SCROLL TO EXPLORE ↓</span><span>STRATEGY · DESIGN · DIGITAL</span></div></section>
-<div className="ticker"><div>{[...t.items,...t.items].map((x,i)=><span key={i}>{x[1]} <Asterisk size={17}/></span>)}</div></div>
-<section id="expertise" className="section"><div className="sectop"><small>{t.services}</small><p>{t.sIntro}</p></div><h2>{t.sTitle}<br/><em>{t.sAccent}</em></h2><div className="service-list">{t.items.map((x,i)=><article key={x[0]}><small>{x[0]}</small><div><h3>{x[1]}</h3><p>{x[2]}</p></div><span>{[<Asterisk/>,<Globe2/>,<MoveUpRight/>][i]}</span></article>)}</div></section>
-<section id="capabilities" className="dark"><div className="sectop"><small>{t.cap}</small><p>Strategy · Design · Technology</p></div><h2>{t.capTitle}<br/><em>{t.capAccent}</em></h2><div className="cards">{t.caps.map((x,i)=><article key={x[0]}><div className={"visual visual"+i}><small>{x[2]}</small><b>0{i+1}</b>{i===0?<strong>n<span>.</span></strong>:i===1?<div className="browser"><i/><i/><i/><hr/><b/><b/><b/></div>:<div className="bars"><i/><i/><i/><i/><i/></div>}</div><div className="cardfoot"><div><h3>{x[0]}</h3><p>{x[1]}</p></div><ArrowUpRight/></div></article>)}</div></section>
-<section id="approach" className="section approach"><div className="sectop"><small>{t.approach}</small><Layers3 size={27}/></div><h2>{t.aTitle}<br/><em>{t.aAccent}</em></h2><div className="steps">{t.steps.map((x,i)=><article key={x[0]}><small>0{i+1}</small><h3>{x[0]}</h3><p>{x[1]}</p></article>)}</div></section>
-<section id="contact" className="contact"><div className="sectop"><small>{t.contact}</small><small>LET'S MAKE SOMETHING MATTER ✳</small></div><h2>{t.cTitle}<br/><em>{t.cAccent}</em></h2><div className="contactgrid"><p>{t.cText}</p><form onSubmit={submit}><label>{t.email}<input name="email" type="email" required placeholder="you@company.com"/></label><label>{t.brief}<textarea name="brief" required rows={3} placeholder="Tell us what you have in mind..."/></label><button className="primary" type="submit">{t.send}<ArrowUpRight size={17}/></button><small>Your email app will open with your brief ready to send.</small></form></div></section>
-<footer><a className="logo" href="#">NOVEX<span>®</span></a><p>{t.footer}</p><small>{t.rights}</small><a href="#">BACK TO TOP ↑</a></footer>
-</main>}
+
+export default function Home() {
+  const [ar, setAr] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const t = ar ? copy.ar : copy.en;
+
+  function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const subject = encodeURIComponent("Project enquiry — NOVEX Studio");
+    const body = encodeURIComponent("Email: " + data.get("email") + "\n\nProject: " + data.get("brief"));
+    window.location.href = "mailto:?subject=" + subject + "&body=" + body;
+  }
+
+  return (
+    <main className={ar ? "site rtl" : "site"} dir={ar ? "rtl" : "ltr"}>
+      <header className="header">
+        <a className="wordmark" href="#" aria-label="NOVEX Studio">NOVEX<span>®</span></a>
+        <nav className={menu ? "nav-links open" : "nav-links"}>
+          {t.nav.map((item, i) => <a key={item} href={["#services", "#focus", "#contact"][i]} onClick={() => setMenu(false)}>{item}</a>)}
+        </nav>
+        <div className="header-actions">
+          <button className="language" onClick={() => setAr(!ar)}>{ar ? "EN" : "عربي"}</button>
+          <a className="header-cta" href="#contact">{t.work}<ArrowUpRight size={16}/></a>
+          <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X/> : <Menu/>}</button>
+        </div>
+      </header>
+
+      <section className="hero">
+        <div className="hero-top"><span className="eyebrow"><i/> {t.eyebrow}</span><span className="index">N / 026</span></div>
+        <div className="hero-main">
+          <div className="hero-copy">
+            <h1>{t.line1}<br/><span>{t.line2}</span></h1>
+            <p>{t.intro}</p>
+            <div className="hero-actions">
+              <a className="button-primary" href="#contact">{t.work}<ArrowUpRight size={18}/></a>
+              <a className="text-link" href="#services">{t.explore}<span>↓</span></a>
+            </div>
+          </div>
+          <div className="hero-art" aria-label="NOVEX abstract brand artwork">
+            <div className="art-grid"/>
+            <div className="art-orbit orbit-one"/>
+            <div className="art-orbit orbit-two"/>
+            <div className="art-block"><span>N</span><i/></div>
+            <div className="art-caption">IDEAS<br/>IN MOTION</div>
+            <div className="art-number">01 — 03</div>
+          </div>
+        </div>
+        <div className="hero-bottom"><span>{t.note}</span><span>BRAND&nbsp; / &nbsp;DIGITAL&nbsp; / &nbsp;GROWTH</span></div>
+      </section>
+
+      <section className="services section" id="services">
+        <div className="section-kicker"><span>{t.servicesLabel}</span><span>01 — 03</span></div>
+        <h2>{t.servicesTitle}<br/><em>{t.servicesAccent}</em></h2>
+        <div className="service-list">
+          {t.services.map((s) => <article className="service-row" key={s[0]}>
+            <span className="service-no">{s[0]}</span>
+            <h3>{s[1]}</h3>
+            <p>{s[2]}</p>
+            <span className="service-arrow"><ArrowUpRight size={21}/></span>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="focus" id="focus">
+        <div className="focus-mark">N<span>.</span></div>
+        <div className="focus-content">
+          <div className="section-kicker"><span>{t.focusLabel}</span></div>
+          <h2>{t.focusTitle}<br/><span>{t.focusAccent}</span></h2>
+          <p>{t.focusText}</p>
+        </div>
+      </section>
+
+      <section className="contact" id="contact">
+        <div className="section-kicker"><span>{t.contactLabel}</span><span>LET’S CREATE WHAT’S NEXT</span></div>
+        <div className="contact-layout">
+          <div><h2>{t.contactTitle}<br/><em>{t.contactAccent}</em></h2><p>{t.contactText}</p></div>
+          <form onSubmit={submit}>
+            <label>{t.email}<input name="email" type="email" placeholder="you@company.com" required/></label>
+            <label>{t.brief}<textarea name="brief" rows={3} required/></label>
+            <button className="button-dark" type="submit">{t.send}<ArrowUpRight size={18}/></button>
+            <small>{t.mailNote}</small>
+          </form>
+        </div>
+      </section>
+
+      <footer className="footer">
+        <a className="wordmark" href="#">NOVEX<span>®</span></a>
+        <p>{t.footer}</p>
+        <small>{t.rights}</small>
+        <a className="back-top" href="#">{t.back}</a>
+      </footer>
+    </main>
+  );
+}
