@@ -1,18 +1,18 @@
 "use client";
+
 import Link from "next/link";
-import {useLanguage} from "./LanguageProvider";
-export default function Header(){
- const {lang,setLang}=useLanguage(),ar=lang==="ar";
- return <header style={{height:82,borderBottom:"1px solid #eef1f6",display:"flex",alignItems:"center",position:"sticky",top:0,background:"#ffffffed",backdropFilter:"blur(14px)",zIndex:20}}>
-  <div className="container" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:18}}>
-   <Link href="/" style={{fontWeight:900,fontSize:25,letterSpacing:"-.07em",color:"#1746C8",whiteSpace:"nowrap"}}>NOVEX<span style={{fontSize:10,letterSpacing:".18em",color:"#142B52",marginLeft:7}}>STUDIO</span></Link>
-   <nav style={{display:"flex",gap:25,fontSize:13,fontWeight:700}} className="desktop-nav">
-    <a href="/#services">{ar?"خدماتنا":"Services"}</a><a href="/#work">{ar?"أعمالنا":"Our work"}</a><a href="/#about">{ar?"من نحن":"About"}</a><a href="/#contact">{ar?"تواصل معنا":"Contact"}</a>
-   </nav>
-   <div style={{display:"flex",gap:9,alignItems:"center"}}>
-    <button onClick={()=>setLang(ar?"en":"ar")} className="btn btn-outline" style={{padding:"9px 12px",fontSize:12}}>{ar?"EN":"عربي"}</button>
-    <a className="btn" href="/#contact" style={{padding:"11px 15px",fontSize:12}}>{ar?"ابدأ مشروعك ↗":"Start a project ↗"}</a>
-   </div>
-  </div>
- </header>
+import { useState } from "react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
+
+export default function Header() {
+  const { lang, setLang } = useLanguage();
+  const [open, setOpen] = useState(false);
+  const ar = lang === "ar";
+  const links = [{ href: "/#services", label: ar ? "الخدمات" : "Services" }, { href: "/#work", label: ar ? "أعمالنا" : "Work" }, { href: "/#technology", label: ar ? "التقنيات" : "Technology" }, { href: "/#about", label: ar ? "منهجيتنا" : "Approach" }];
+  return <header className="nx-header"><div className="container nx-nav">
+    <Link href="/" className="nx-logo" aria-label="NOVEX Studio home"><span className="nx-logo-symbol">N<span>.</span></span><span className="nx-logo-word">NOVEX<small>STUDIO</small></span></Link>
+    <nav className="nx-nav-links">{links.map(link => <a key={link.href} href={link.href}>{link.label}</a>)}</nav>
+    <div className="nx-nav-actions"><button className="language-toggle" onClick={() => setLang(ar ? "en" : "ar")} aria-label={ar ? "Switch to English" : "التبديل إلى العربية"}>{ar ? "EN" : "عربي"}</button><a className="nav-cta" href="/#contact">{ar ? "ابدأ مشروعك" : "Start a project"} <ArrowUpRight size={15} /></a><button className="mobile-toggle" onClick={() => setOpen(!open)} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X /> : <Menu />}</button></div>
+  </div>{open && <nav className="mobile-menu">{links.map(link => <a key={link.href} href={link.href} onClick={() => setOpen(false)}>{link.label}</a>)}<a href="/#contact" onClick={() => setOpen(false)}>{ar ? "ابدأ مشروعك ↗" : "Start a project ↗"}</a></nav>}</header>;
 }
