@@ -42,7 +42,7 @@ const stack = [
   {name:"GitHub",group:"Workflow",desc:"Version control, collaboration and a dependable development history.",icon:Github}
 ];
 const reveal = {hidden:{opacity:0,y:28},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1] as const}}};
-function NovexLogo(){return <img className="novex-logo" src="/novex-approved-logo.png" alt="NOVEX Studio"/>}
+function NovexLogo(){return <img className="novex-logo" src="/novex-approved-logo.svg" alt="NOVEX Studio"/>}
 export default function Home(){
   const [lang,setLang]=useState<Language>("en"),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>([]),[items,setItems]=useState<Service[]>(defaultServices as Service[]),[faqRows,setFaqRows]=useState<any[]>([]),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[notice,setNotice]=useState("");
   const rtl=lang==="ar",c=copy[lang],reduceMotion=useReducedMotion();
