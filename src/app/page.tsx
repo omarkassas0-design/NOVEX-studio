@@ -42,6 +42,7 @@ const stack = [
   {name:"GitHub",group:"Workflow",desc:"Version control, collaboration and a dependable development history.",icon:Github}
 ];
 const reveal = {hidden:{opacity:0,y:28},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1] as const}}};
+function NovexLogo(){return <svg className="novex-logo" viewBox="0 0 430 112" role="img" aria-label="NOVEX Studio" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="novexMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#10b8f4"/><stop offset=".48" stopColor="#0875f9"/><stop offset="1" stopColor="#1746c8"/></linearGradient></defs><path d="M5 100C24 100 32 94 42 74L72 18C78 7 88 2 101 2H126L96 59C91 69 96 78 106 78C115 78 121 72 126 62L151 14C157 4 165 0 178 0H201L167 77C154 105 137 111 108 111C84 111 68 100 58 82L43 54L28 83C21 96 15 100 5 100Z" fill="url(#novexMark)"/><text x="211" y="61" fill="#142b52" fontFamily="Arial, Helvetica, sans-serif" fontSize="57" fontWeight="800" letterSpacing="-3">OVEX</text><text x="216" y="91" fill="#1746c8" fontFamily="Arial, Helvetica, sans-serif" fontSize="17" fontWeight="600" letterSpacing="13">STUDIO</text></svg>}
 export default function Home(){
   const [lang,setLang]=useState<Language>("en"),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>([]),[items,setItems]=useState<Service[]>(defaultServices as Service[]),[faqRows,setFaqRows]=useState<any[]>([]),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[notice,setNotice]=useState("");
   const rtl=lang==="ar",c=copy[lang],reduceMotion=useReducedMotion();
@@ -68,7 +69,7 @@ export default function Home(){
   return <main className={rtl?"site rtl":"site"} dir={rtl?"rtl":"ltr"}>
     <motion.div className="scroll-progress" style={{scaleX:scrollYProgress,transformOrigin:rtl?"right":"left"}}/>
     <div className="topline"><span>{c.eyebrow}<i>✳</i>{rtl?"من سوريا إلى العالم":"From Syria to everywhere"}</span><span className="top-availability"><i/>{c.availability}</span></div>
-    <header className="header shell"><a className="brand" href="#home" aria-label="NOVEX Studio home"><span className="brand-wordmark">NOVEX<span>®</span><small>STUDIO</small></span></a>
+    <header className="header shell"><a className="brand" href="#home" aria-label="NOVEX Studio home"><NovexLogo/></a>
       <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{c.nav.map((n,i)=><a key={n} href={"#"+navIds[i]} onClick={()=>setMenu(false)}>{n}</a>)}</nav>
       <div className="header-right"><button className="lang-switch" onClick={()=>setLang(rtl?"en":"ar")} aria-label="Switch language"><Globe2 size={15}/>{rtl?"EN":"عربي"}</button><a className="nav-cta" href="#contact">{c.cta}<ArrowUpRight size={15}/></a><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div>
     </header>
@@ -107,6 +108,6 @@ export default function Home(){
     <section className="contact-section" id="contact"><div className="shell contact-layout"><motion.div className="contact-copy" variants={{show:{transition:{staggerChildren:.12}}}} initial="hidden" whileInView="show" viewport={{once:true}}><motion.span className="section-kicker" variants={reveal}>{c.contactLabel}</motion.span><motion.h2 variants={reveal}>{c.contactTitle}</motion.h2><motion.p variants={reveal}>{c.contactText}</motion.p><motion.div className="contact-stamp" variants={reveal}>GOOD IDEAS<br/><b>DESERVE BETTER.</b></motion.div></motion.div>
       <motion.form className="contact-form" onSubmit={submit} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}><label>{c.name}<input name="name" required maxLength={120} autoComplete="name"/></label><label>{c.email}<input name="email" type="email" required maxLength={254} autoComplete="email"/></label><label>{c.company}<input name="company" maxLength={160} autoComplete="organization"/></label><label>{c.message}<textarea name="message" rows={3} required maxLength={5000}/></label><button className="send-btn" disabled={sending}>{sending?c.sending:c.send}<ArrowUpRight size={18}/></button>{notice&&<p className="form-notice" role="status">{notice}</p>}</motion.form>
     </div></section>
-    <footer className="footer shell"><a className="footer-logo" href="#home"><span className="brand-wordmark">NOVEX<span>®</span><small>STUDIO</small></span></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="to-top" href="#home" aria-label={c.back}>↑</a></footer>
+    <footer className="footer shell"><a className="footer-logo" href="#home"><NovexLogo/></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="to-top" href="#home" aria-label={c.back}>↑</a></footer>
   </main>;
 }
