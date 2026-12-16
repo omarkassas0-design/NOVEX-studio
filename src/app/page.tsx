@@ -1,167 +1,65 @@
 "use client";
-import { useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import {useState} from "react";
+import {ArrowUpRight, ArrowRight, Menu, X} from "lucide-react";
 
-const copy = {
-  en: {
-    nav: ["What we do", "Selected focus", "Contact"],
-    eyebrow: "Independent creative & digital studio",
-    line1: "Make your",
-    line2: "mark.",
-    intro: "We build distinctive brands and digital experiences for businesses ready to move forward.",
-    work: "Let’s talk",
-    explore: "Explore what we do",
-    note: "CLARITY OVER NOISE. ALWAYS.",
-    servicesLabel: "01 — WHAT WE DO",
-    servicesTitle: "Good ideas deserve",
-    servicesAccent: "great execution.",
-    services: [
-      ["01", "Brand identity", "A clear identity people recognise, remember and trust."],
-      ["02", "Web design", "Beautiful, purposeful websites that turn visits into action."],
-      ["03", "Digital growth", "Creative content and campaigns built to move your business."],
-    ],
-    focusLabel: "02 — OUR POINT OF VIEW",
-    focusTitle: "Less noise.",
-    focusAccent: "More meaning.",
-    focusText: "No templates. No unnecessary complexity. Just thoughtful strategy, sharp design and digital work made to do its job.",
-    contactLabel: "03 — START SOMETHING",
-    contactTitle: "Have a project",
-    contactAccent: "in mind?",
-    contactText: "Tell us what you’re planning. We’ll take it from there.",
-    email: "Your email address",
-    brief: "A few words about your project",
-    send: "Send an enquiry",
-    footer: "Independent thinking. Intentional design.",
-    rights: "© 2026 NOVEX Studio",
-    back: "BACK TO TOP ↑",
-    mailNote: "Your email app will open with your message.",
-  },
-  ar: {
-    nav: ["ماذا نقدم", "رؤيتنا", "تواصل معنا"],
-    eyebrow: "استوديو إبداعي ورقمي مستقل",
-    line1: "اترك",
-    line2: "بصمتك.",
-    intro: "نبني هويات مميزة وتجارب رقمية للشركات التي تطمح إلى التقدم والاختلاف.",
-    work: "لنبدأ الحديث",
-    explore: "اكتشف خدماتنا",
-    note: "وضوح أكثر. ضجيج أقل.",
-    servicesLabel: "01 — ماذا نقدم",
-    servicesTitle: "الأفكار الجيدة تستحق",
-    servicesAccent: "تنفيذاً استثنائياً.",
-    services: [
-      ["01", "الهوية البصرية", "هوية واضحة يتعرف عليها الناس ويتذكرونها ويثقون بها."],
-      ["02", "تصميم المواقع", "مواقع جميلة وعملية تحوّل الزيارات إلى فرص حقيقية."],
-      ["03", "النمو الرقمي", "محتوى وحملات إبداعية تساعد عملك على التقدم."],
-    ],
-    focusLabel: "02 — رؤيتنا",
-    focusTitle: "ضجيج أقل.",
-    focusAccent: "قيمة أكبر.",
-    focusText: "لا قوالب مكررة ولا تعقيد بلا داعٍ. استراتيجية مدروسة، تصميم متقن، وعمل رقمي يؤدي غايته.",
-    contactLabel: "03 — لنبدأ شيئاً جديداً",
-    contactTitle: "هل لديك مشروع",
-    contactAccent: "في ذهنك؟",
-    contactText: "أخبرنا بما تخطط له، ودع الباقي علينا.",
-    email: "بريدك الإلكتروني",
-    brief: "حدثنا باختصار عن مشروعك",
-    send: "إرسال الاستفسار",
-    footer: "تفكير مستقل. تصميم له هدف.",
-    rights: "© 2026 NOVEX Studio",
-    back: "العودة للأعلى ↑",
-    mailNote: "سيفتح تطبيق البريد الإلكتروني مع رسالتك.",
-  },
+const data={
+ en:{
+  nav:["Services","Our work","About"],contact:"Let's talk",eyebrow:"CREATIVE DIGITAL STUDIO · SYRIA & BEYOND",
+  titleA:"WE MAKE",titleB:"DIGITAL",titleC:"MATTER.",
+  intro:"We build memorable brands, thoughtful websites and digital products that help ambitious businesses move forward.",
+  start:"Start a project",discover:"Discover our work",scroll:"SCROLL TO EXPLORE",
+  strip:"01 / NOVEX STUDIO",stripText:"Have an idea? Let's make it real.",
+  workLabel:"A SELECTION OF WHAT WE DO",workTitle:"GOOD IDEAS.",workSub:"BUILT TO MAKE",workSub2:"A DIFFERENCE.",
+  workIntro:"We bring strategy, design and technology together to create digital experiences with purpose.",
+  projects:[
+   ["MONIZA YACHT","Luxury yacht website","WEBSITE","A refined digital presence for a premium yacht experience."],
+   ["AURADENTAL CLOUD","Dental practice platform","SAAS PLATFORM","A connected workspace for modern dental clinics."]
+  ],
+  servicesLabel:"02 / WHAT WE DO",servicesTitle:"From first thought",servicesTitle2:"to final experience.",
+  services:[["01","Brand identity","Distinctive visual identities built around your story."],["02","Websites & platforms","Fast, elegant websites and useful digital products."],["03","Creative & growth","Content and campaigns that give your brand momentum."]],
+  aboutLabel:"03 / A BETTER WAY TO BUILD",aboutTitle:"CLEAR THINKING.",aboutTitle2:"BOLD EXECUTION.",
+  aboutText:"No clutter. No off-the-shelf thinking. Just a clear process, considered design and technology that serves a real purpose.",
+  contactLabel:"HAVE A PROJECT IN MIND?",contactTitle:"LET'S MAKE",contactTitle2:"IT HAPPEN.",
+  contactText:"Tell us what you want to build. We would love to hear about it.",
+  email:"Your email",message:"Tell us about your project",send:"Send an enquiry",
+  foot:"Independent ideas. Exceptional digital experiences.",rights:"© 2026 NOVEX Studio. All rights reserved."
+ },
+ ar:{
+  nav:["خدماتنا","أعمالنا","من نحن"],contact:"تواصل معنا",eyebrow:"استوديو إبداعي رقمي · سوريا وحول العالم",
+  titleA:"نصنع",titleB:"تجارب",titleC:"رقمية.",
+  intro:"نبني علامات تجارية مميزة ومواقع ومنتجات رقمية تساعد الأعمال الطموحة على التقدم.",
+  start:"ابدأ مشروعك",discover:"اكتشف أعمالنا",scroll:"اكتشف المزيد",
+  strip:"01 / NOVEX STUDIO",stripText:"لديك فكرة؟ لنحوّلها إلى واقع.",
+  workLabel:"نماذج من أعمالنا",workTitle:"أفكار مميزة.",workSub:"تنفيذ يصنع",workSub2:"الفرق.",
+  workIntro:"نجمع بين الاستراتيجية والتصميم والتقنية لنصنع تجارب رقمية لها قيمة حقيقية.",
+  projects:[
+   ["MONIZA YACHT","موقع يخوت فاخر","موقع إلكتروني","حضور رقمي راقٍ لتجربة يخوت فاخرة."],
+   ["AURADENTAL CLOUD","منصة لإدارة العيادات","منصة SaaS","مساحة عمل متكاملة لعيادات الأسنان الحديثة."]
+  ],
+  servicesLabel:"02 / خدماتنا",servicesTitle:"من أول فكرة",servicesTitle2:"حتى التجربة الأخيرة.",
+  services:[["01","الهوية البصرية","هويات مميزة تنطلق من قصة علامتك التجارية."],["02","المواقع والمنصات","مواقع سريعة وأنيقة ومنتجات رقمية عملية."],["03","الإبداع والنمو","محتوى وحملات تمنح علامتك حضوراً وتأثيراً."]],
+  aboutLabel:"03 / طريقتنا في العمل",aboutTitle:"تفكير واضح.",aboutTitle2:"تنفيذ جريء.",
+  aboutText:"بلا ازدحام أو قوالب مكررة. عملية واضحة وتصميم مدروس وتقنية تخدم هدفاً حقيقياً.",
+  contactLabel:"هل لديك مشروع؟",contactTitle:"لنصنع",contactTitle2:"شيئاً مميزاً.",
+  contactText:"أخبرنا بما تريد بناءه، يسعدنا أن نسمع فكرتك.",
+  email:"بريدك الإلكتروني",message:"حدثنا عن مشروعك",send:"أرسل استفسارك",
+  foot:"أفكار مستقلة. تجارب رقمية استثنائية.",rights:"© 2026 NOVEX Studio. جميع الحقوق محفوظة."
+ }
 };
-
-export default function Home() {
-  const [ar, setAr] = useState(false);
-  const [menu, setMenu] = useState(false);
-  const t = ar ? copy.ar : copy.en;
-
-  function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const subject = encodeURIComponent("Project enquiry — NOVEX Studio");
-    const body = encodeURIComponent("Email: " + data.get("email") + "\n\nProject: " + data.get("brief"));
-    window.location.href = "mailto:?subject=" + subject + "&body=" + body;
-  }
-
-  return (
-    <main className={ar ? "site rtl" : "site"} dir={ar ? "rtl" : "ltr"}>
-      <header className="header">
-        <a className="wordmark" href="#" aria-label="NOVEX Studio">NOVEX<span>®</span></a>
-        <nav className={menu ? "nav-links open" : "nav-links"}>
-          {t.nav.map((item, i) => <a key={item} href={["#services", "#focus", "#contact"][i]} onClick={() => setMenu(false)}>{item}</a>)}
-        </nav>
-        <div className="header-actions">
-          <button className="language" onClick={() => setAr(!ar)}>{ar ? "EN" : "عربي"}</button>
-          <a className="header-cta" href="#contact">{t.work}<ArrowUpRight size={16}/></a>
-          <button className="menu-toggle" onClick={() => setMenu(!menu)} aria-label="Toggle menu">{menu ? <X/> : <Menu/>}</button>
-        </div>
-      </header>
-
-      <section className="hero">
-        <div className="hero-top"><span className="eyebrow"><i/> {t.eyebrow}</span><span className="index">N / 026</span></div>
-        <div className="hero-main">
-          <div className="hero-copy">
-            <h1>{t.line1}<br/><span>{t.line2}</span></h1>
-            <p>{t.intro}</p>
-            <div className="hero-actions">
-              <a className="button-primary" href="#contact">{t.work}<ArrowUpRight size={18}/></a>
-              <a className="text-link" href="#services">{t.explore}<span>↓</span></a>
-            </div>
-          </div>
-          <div className="hero-art" aria-label="NOVEX abstract brand artwork">
-            <div className="art-grid"/>
-            <div className="art-orbit orbit-one"/>
-            <div className="art-orbit orbit-two"/>
-            <div className="art-block"><span>N</span><i/></div>
-            <div className="art-caption">IDEAS<br/>IN MOTION</div>
-            <div className="art-number">01 — 03</div>
-          </div>
-        </div>
-        <div className="hero-bottom"><span>{t.note}</span><span>BRAND&nbsp; / &nbsp;DIGITAL&nbsp; / &nbsp;GROWTH</span></div>
-      </section>
-
-      <section className="services section" id="services">
-        <div className="section-kicker"><span>{t.servicesLabel}</span><span>01 — 03</span></div>
-        <h2>{t.servicesTitle}<br/><em>{t.servicesAccent}</em></h2>
-        <div className="service-list">
-          {t.services.map((s) => <article className="service-row" key={s[0]}>
-            <span className="service-no">{s[0]}</span>
-            <h3>{s[1]}</h3>
-            <p>{s[2]}</p>
-            <span className="service-arrow"><ArrowUpRight size={21}/></span>
-          </article>)}
-        </div>
-      </section>
-
-      <section className="focus" id="focus">
-        <div className="focus-mark">N<span>.</span></div>
-        <div className="focus-content">
-          <div className="section-kicker"><span>{t.focusLabel}</span></div>
-          <h2>{t.focusTitle}<br/><span>{t.focusAccent}</span></h2>
-          <p>{t.focusText}</p>
-        </div>
-      </section>
-
-      <section className="contact" id="contact">
-        <div className="section-kicker"><span>{t.contactLabel}</span><span>LET’S CREATE WHAT’S NEXT</span></div>
-        <div className="contact-layout">
-          <div><h2>{t.contactTitle}<br/><em>{t.contactAccent}</em></h2><p>{t.contactText}</p></div>
-          <form onSubmit={submit}>
-            <label>{t.email}<input name="email" type="email" placeholder="you@company.com" required/></label>
-            <label>{t.brief}<textarea name="brief" rows={3} required/></label>
-            <button className="button-dark" type="submit">{t.send}<ArrowUpRight size={18}/></button>
-            <small>{t.mailNote}</small>
-          </form>
-        </div>
-      </section>
-
-      <footer className="footer">
-        <a className="wordmark" href="#">NOVEX<span>®</span></a>
-        <p>{t.footer}</p>
-        <small>{t.rights}</small>
-        <a className="back-top" href="#">{t.back}</a>
-      </footer>
-    </main>
-  );
+function ProjectArt({kind}:{kind:number}){return <div className={"project-art art-"+kind}>
+ {kind===0?<><div className="sea-sun"/><div className="yacht-hull"/><div className="yacht-sail"/><div className="art-label">MONIZA <span>YACHT</span></div><div className="art-stamp">ISTANBUL<br/>BOSPHORUS</div></>:<><div className="dash-top"><b>AuraDental</b><span>Overview</span></div><div className="dash-body"><aside><i/><i/><i/><i/></aside><div className="dash-main"><strong>Good afternoon, Doctor</strong><div className="dash-stats"><i/><i/><i/></div><div className="dash-chart"><b/><b/><b/><b/><b/><b/><b/><b/></div></div></div><div className="art-label">AURA<span>DENTAL CLOUD</span></div></>}
+ </div>}
+export default function Home(){
+ const [ar,setAr]=useState(false),[menu,setMenu]=useState(false);const t=ar?data.ar:data.en;
+ function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();const f=new FormData(e.currentTarget);const subject=encodeURIComponent("Project enquiry — NOVEX Studio");const body=encodeURIComponent("Email: "+f.get("email")+"\n\nProject: "+f.get("message"));window.location.href="mailto:?subject="+subject+"&body="+body;}
+ return <main className={ar?"site rtl":"site"} dir={ar?"rtl":"ltr"}>
+  <header className="header"><a href="#" className="brand"><img src="/novex-logo.svg" alt="NOVEX Studio"/></a><nav className={menu?"nav-links open":"nav-links"}>{t.nav.map((n,i)=><a key={n} href={["#services","#work","#about"][i]} onClick={()=>setMenu(false)}>{n}</a>)}</nav><div className="header-actions"><button className="lang" onClick={()=>setAr(!ar)}>{ar?"EN":"عربي"}</button><a className="nav-cta" href="#contact">{t.contact}<ArrowUpRight size={16}/></a><button className="menu" onClick={()=>setMenu(!menu)} aria-label="Menu">{menu?<X/>:<Menu/>}</button></div></header>
+  <section className="hero"><div className="hero-inner"><div className="hero-copy"><div className="eyebrow"><i/>{t.eyebrow}</div><h1>{t.titleA}<br/><span>{t.titleB}</span><br/>{t.titleC}</h1><p>{t.intro}</p><div className="hero-actions"><a className="primary" href="#contact">{t.start}<ArrowUpRight size={17}/></a><a className="secondary" href="#work">{t.discover}<ArrowRight size={16}/></a></div></div><div className="hero-visual"><div className="blue-disc"/><div className="logo-card"><img src="/novex-logo.svg" alt="NOVEX Studio logo"/></div><div className="floating-tag">DESIGN<br/>WITH PURPOSE</div><div className="visual-caption">STRATEGY / DESIGN / DIGITAL</div></div></div><div className="hero-foot"><span>{t.scroll}</span><span>36°12' N — 37°09' E</span><span>SCROLL ↓</span></div></section>
+  <a className="statement" href="#contact"><span>{t.strip}</span><strong>{t.stripText}</strong><span className="round-arrow"><ArrowUpRight/></span></a>
+  <section className="work section" id="work"><div className="section-head"><div><small>{t.workLabel}</small><h2>{t.workTitle}<br/><span>{t.workSub} {t.workSub2}</span></h2></div><p>{t.workIntro}</p></div><div className="projects">{t.projects.map((p,i)=><a className="project" href="#contact" key={p[0]}><ProjectArt kind={i}/><div className="project-meta"><div><small>{p[2]}</small><h3>{p[0]}</h3><p>{p[1]} — {p[3]}</p></div><span className="project-arrow"><ArrowUpRight/></span></div></a>)}</div></section>
+  <section className="services section" id="services"><div className="section-kicker">{t.servicesLabel}</div><h2>{t.servicesTitle}<br/><span>{t.servicesTitle2}</span></h2><div className="service-list">{t.services.map(s=><article key={s[0]}><small>{s[0]}</small><h3>{s[1]}</h3><p>{s[2]}</p><ArrowUpRight/></article>)}</div></section>
+  <section className="about" id="about"><div className="about-symbol"><img src="/novex-logo.svg" alt="NOVEX"/></div><div><small>{t.aboutLabel}</small><h2>{t.aboutTitle}<br/><span>{t.aboutTitle2}</span></h2><p>{t.aboutText}</p></div></section>
+  <section className="contact" id="contact"><div className="contact-top"><small>{t.contactLabel}</small><div>N / X</div></div><div className="contact-grid"><div><h2>{t.contactTitle}<br/><span>{t.contactTitle2}</span></h2><p>{t.contactText}</p></div><form onSubmit={submit}><label>{t.email}<input name="email" type="email" required placeholder="you@company.com"/></label><label>{t.message}<textarea name="message" rows={3} required/></label><button className="send" type="submit">{t.send}<ArrowUpRight size={17}/></button><small>Your email app will open with your message.</small></form></div></section>
+  <footer><a className="footer-brand" href="#"><img src="/novex-logo.svg" alt="NOVEX Studio"/></a><p>{t.foot}</p><small>{t.rights}</small><a href="#">BACK TO TOP ↑</a></footer>
+ </main>
 }
