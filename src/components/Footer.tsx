@@ -1,14 +1,8 @@
 "use client";
+import Link from "next/link";
+import {ArrowUpRight} from "lucide-react";
 import {useLanguage} from "./LanguageProvider";
 export default function Footer(){
  const {lang}=useLanguage(),ar=lang==="ar";
- return <footer style={{background:"#142B52",color:"white",padding:"55px 0 28px"}}>
-  <div className="container">
-   <div style={{display:"flex",justifyContent:"space-between",gap:30,flexWrap:"wrap",paddingBottom:45}}>
-    <div><div style={{fontSize:28,fontWeight:900,letterSpacing:"-.06em"}}>NOVEX STUDIO</div><p style={{color:"#c8d6ed",maxWidth:360,lineHeight:1.8}}>{ar?"نحوّل الأفكار إلى تجارب رقمية مميزة.":"We turn ideas into digital experiences. Built to make your business stand out."}</p></div>
-    <div style={{display:"flex",gap:22,alignItems:"center",fontSize:13,flexWrap:"wrap"}}><a href="/#services">{ar?"الخدمات":"Services"}</a><a href="/#work">{ar?"الأعمال":"Portfolio"}</a><a href="/#contact">{ar?"التواصل":"Contact"}</a><a href="/admin">Admin</a></div>
-   </div>
-   <div style={{borderTop:"1px solid #ffffff26",paddingTop:20,color:"#b8c8e0",fontSize:12}}>© {new Date().getFullYear()} NOVEX Studio. {ar?"جميع الحقوق محفوظة.":"All rights reserved."}</div>
-  </div>
- </footer>
+ return <footer className="nx-footer"><div className="container"><div className="footer-main"><div><Link href="/" className="footer-logo">NOVEX<span>.</span></Link><p>{ar?"نصمم ونبني ما هو قادم.":"Designing and engineering what’s next."}</p></div><div className="footer-links"><a href="/#services">{ar?"الخدمات":"Services"}</a><a href="/#work">{ar?"الأعمال":"Work"}</a><a href="/#technology">{ar?"التقنيات":"Technology"}</a><a href="/#contact">{ar?"تواصل معنا":"Contact"}</a></div><a className="footer-top" href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"})}}>{ar?"إلى الأعلى":"Back to top"} <ArrowUpRight size={16}/></a></div><div className="footer-bottom"><span>© {new Date().getFullYear()} NOVEX Studio. {ar?"جميع الحقوق محفوظة.":"All rights reserved."}</span><span>{ar?"صنع بعناية. وهندسة بهدف.":"Crafted with care. Engineered with purpose."}</span><Link href="/admin">Admin ↗</Link></div></div></footer>;
 }
