@@ -1,5 +1,3 @@
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
 import {supabase} from "@/lib/supabase";
 import type {Project,Service} from "@/lib/types";
 import HomeContent from "@/components/HomeContent";
@@ -15,5 +13,5 @@ export default async function Home(){
   projects=(p.data||[]) as Project[];services=(s.data||[]) as Service[];
   for(const item of c.data||[])settings[item.key]=item.value;
  }
- return <><Header/><HomeContent projects={projects} services={services} settings={settings}/><Footer/></>;
+ return <HomeContent projects={projects} services={services} settings={settings}/>;
 }
