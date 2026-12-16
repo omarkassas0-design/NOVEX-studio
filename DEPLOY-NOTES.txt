@@ -1,0 +1,25 @@
+NOVEX STUDIO — WHITE & BLUE REBUILD
+
+This ZIP is a standalone code delivery. It has NOT been pushed to GitHub and no production deployment was performed.
+
+Supabase:
+- Keep using the existing Supabase project and existing authorised admin user.
+- Browser environment requires NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY (or public publishable key).
+- Read supabase/README.md before applying the additive migration.
+- Back up and compare the live schema/RLS policies first. The migration expects public.is_novex_admin() and intentionally does not create/promote an admin.
+- Never expose the Supabase service-role key to the browser.
+
+Local:
+1. Extract ZIP.
+2. Run npm install.
+3. Copy .env.example to .env.local and set the existing Supabase URL + public anon/publishable key.
+4. Run npm run dev.
+5. Check / and /admin.
+
+Verification before deploy:
+- npm run typecheck
+- npm run build
+- npm run cf:build
+- Test public project loading, contact submission, admin sign-in, CMS CRUD and mobile/desktop layouts.
+
+Cloudflare deploy (only after the checks above): npm run cf:deploy
