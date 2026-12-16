@@ -44,7 +44,6 @@ export default function HomeContent({projects,services,settings}:{projects:Proje
   {icon:Layers3,n:copy.serviceNames[3],d:copy.serviceDesc[3],num:"04"}
  ];
  const stack=[["NEXT.JS","Frontend"],["REACT","Interface"],["TYPESCRIPT","Engineering"],["TAILWIND CSS","Design system"],["SUPABASE","Backend"],["POSTGRESQL","Database"],["CLOUDFLARE","Infrastructure"],["WRANGLER","Deployment"],["GITHUB","Workflow"],["FIGMA","Product design"],["21ST.DEV","UI building"],["ASTRYX","Creative tooling"]];
- const shown=services.length?services:cards;
  return <main className={ar?"site ar":"site"}>
   <section className="hero-v2" id="top">
    <nav className="nav-v2"><a className="nav-brand" href="#top">NOVEX<span>®</span></a><div className="nav-links"><a href="#services">SERVICES</a><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT ↗</a></div><button className="lang-toggle" onClick={()=>setLang(ar?"en":"ar")}>{ar?"EN":"عربي"}</button></nav><div className="hero-noise"/><div className="hero-grid"/>
