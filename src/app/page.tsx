@@ -68,7 +68,7 @@ export default function Home(){
   return <main className={rtl?"site rtl":"site"} dir={rtl?"rtl":"ltr"}>
     <motion.div className="scroll-progress" style={{scaleX:scrollYProgress,transformOrigin:rtl?"right":"left"}}/>
     <div className="topline"><span>{c.eyebrow}<i>✳</i>{rtl?"من سوريا إلى العالم":"From Syria to everywhere"}</span><span className="top-availability"><i/>{c.availability}</span></div>
-    <header className="header shell"><a className="brand" href="#home" aria-label="NOVEX Studio home"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a>
+    <header className="header shell"><a className="brand" href="#home" aria-label="NOVEX Studio home"><span className="brand-wordmark">NOVEX<span>®</span><small>STUDIO</small></span></a>
       <nav className={menu?"nav-links open":"nav-links"} aria-label="Main navigation">{c.nav.map((n,i)=><a key={n} href={"#"+navIds[i]} onClick={()=>setMenu(false)}>{n}</a>)}</nav>
       <div className="header-right"><button className="lang-switch" onClick={()=>setLang(rtl?"en":"ar")} aria-label="Switch language"><Globe2 size={15}/>{rtl?"EN":"عربي"}</button><a className="nav-cta" href="#contact">{c.cta}<ArrowUpRight size={15}/></a><button className="mobile-menu" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div>
     </header>
@@ -107,6 +107,6 @@ export default function Home(){
     <section className="contact-section" id="contact"><div className="shell contact-layout"><motion.div className="contact-copy" variants={{show:{transition:{staggerChildren:.12}}}} initial="hidden" whileInView="show" viewport={{once:true}}><motion.span className="section-kicker" variants={reveal}>{c.contactLabel}</motion.span><motion.h2 variants={reveal}>{c.contactTitle}</motion.h2><motion.p variants={reveal}>{c.contactText}</motion.p><motion.div className="contact-stamp" variants={reveal}>GOOD IDEAS<br/><b>DESERVE BETTER.</b></motion.div></motion.div>
       <motion.form className="contact-form" onSubmit={submit} initial={{opacity:0,y:22}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{duration:.65}}><label>{c.name}<input name="name" required maxLength={120} autoComplete="name"/></label><label>{c.email}<input name="email" type="email" required maxLength={254} autoComplete="email"/></label><label>{c.company}<input name="company" maxLength={160} autoComplete="organization"/></label><label>{c.message}<textarea name="message" rows={3} required maxLength={5000}/></label><button className="send-btn" disabled={sending}>{sending?c.sending:c.send}<ArrowUpRight size={18}/></button>{notice&&<p className="form-notice" role="status">{notice}</p>}</motion.form>
     </div></section>
-    <footer className="footer shell"><a className="footer-logo" href="#home"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="to-top" href="#home" aria-label={c.back}>↑</a></footer>
+    <footer className="footer shell"><a className="footer-logo" href="#home"><span className="brand-wordmark">NOVEX<span>®</span><small>STUDIO</small></span></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="to-top" href="#home" aria-label={c.back}>↑</a></footer>
   </main>;
 }
