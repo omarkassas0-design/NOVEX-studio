@@ -1,5 +1,6 @@
-import "./admin.css";
 "use client";
+
+import "./admin.css";
 import{useEffect,useState}from"react";import{supabase}from"@/lib/supabase";import{LogOut,Plus,RefreshCw,LayoutDashboard,BriefcaseBusiness,Layers3,Inbox,Settings}from"lucide-react";
 type Tab="projects"|"services"|"inquiries"|"settings";
 export default function Admin(){const db=supabase();const[session,S]=useState<any>(null),[email,E]=useState(""),[password,P]=useState(""),[tab,T]=useState<Tab>("projects"),[rows,R]=useState<any[]>([]),[busy,B]=useState(false),[error,X]=useState(""),[edit,Q]=useState<any>(null);
