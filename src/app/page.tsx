@@ -42,7 +42,7 @@ const stack = [
   {name:"GitHub",group:"Workflow",desc:"Version control, collaboration and a dependable development history.",icon:Github}
 ];
 const reveal = {hidden:{opacity:0,y:28},show:{opacity:1,y:0,transition:{duration:.7,ease:[.22,1,.36,1] as const}}};
-function NovexLogo(){return <svg className="novex-logo" viewBox="0 0 760 180" role="img" aria-label="NOVEX Studio" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="novexMark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#12c3f4"/><stop offset=".48" stopColor="#0878f8"/><stop offset="1" stopColor="#1746c8"/></linearGradient></defs><path d="M8 160 75 37C88 13 106 2 131 2h45L112 119c-7 13-1 25 12 25 10 0 17-6 23-17L215 31c12-20 27-29 51-29h48l-94 165c-14 25-35 37-67 37-31 0-54-14-69-41l-22-39-22 39c-9 16-18 25-32 25Z" fill="url(#novexMark)"/><text x="318" y="106" fill="#142b52" fontFamily="Arial, Helvetica, sans-serif" fontSize="112" fontWeight="800" letterSpacing="-6">OVEX</text><text x="326" y="151" fill="#1746c8" fontFamily="Arial, Helvetica, sans-serif" fontSize="28" fontWeight="600" letterSpacing="22">STUDIO</text></svg>}
+function NovexLogo(){return <img className="novex-logo" src="/novex-approved-logo.png" alt="NOVEX Studio"/>}
 export default function Home(){
   const [lang,setLang]=useState<Language>("en"),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>([]),[items,setItems]=useState<Service[]>(defaultServices as Service[]),[faqRows,setFaqRows]=useState<any[]>([]),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[notice,setNotice]=useState("");
   const rtl=lang==="ar",c=copy[lang],reduceMotion=useReducedMotion();

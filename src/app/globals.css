@@ -36,6 +36,6 @@
 @media(max-width:600px){.project-page-header{height:72px;padding:0 20px}.project-page-header .brand img{width:112px}.project-back{font-size:10px}.project-page-main{padding:65px 0 80px}.project-lead{font-size:14px}.project-content{font-size:13px}}
 
 /* Approved NOVEX ribbon mark + OVEX wordmark */
-.brand .novex-logo{display:block;width:250px;height:auto;max-height:66px;overflow:visible}
-.footer-logo .novex-logo{display:block;width:220px;height:auto;max-height:58px}
+.brand .novex-logo{display:block;width:250px;height:auto;max-height:66px;object-fit:contain;overflow:visible}
+.footer-logo .novex-logo{display:block;width:220px;height:auto;max-height:58px;object-fit:contain}
 @media(max-width:760px){.brand .novex-logo{width:205px;max-height:56px}.footer-logo .novex-logo{width:190px;max-height:52px}}
