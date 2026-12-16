@@ -1,122 +1,32 @@
 "use client";
+import {useEffect,useState} from "react";
+import {motion,useScroll,useTransform,AnimatePresence} from "framer-motion";
+import {ArrowUpRight,ArrowDown,ArrowUp,Globe2,Menu,X,Plus,MoveUpRight,Instagram,Facebook,Dribbble} from "lucide-react";
+import {services as defaultServices,projects as defaultProjects} from "@/lib/content";
+import {supabase} from "@/lib/supabase";
 
-import { useEffect, useState } from "react";
-import { ArrowDown, ArrowUpRight, ArrowRight, Menu, X, MoveUpRight, Plus } from "lucide-react";
-import { services as defaultServices } from "@/lib/content";
-import { supabase, type Project, type Service } from "@/lib/supabase";
-
-type Language = "en" | "ar";
-const copy = {
-  en: {
-    eyebrow: "Independent digital studio · Strategy / Design / Technology",
-    nav: ["Work", "Capabilities", "Studio"], talk: "Start a project",
-    overline: "A clearer kind of digital partner",
-    heroA: "Make your next", heroB: "move matter.",
-    intro: "We bring strategy, design and technology together to make digital experiences that give ambitious businesses a sharper edge.",
-    workLabel: "A few things we've made", workTitle: "Selected work", workNote: "Real projects. Thoughtful execution. No filler.",
-    emptyWork: "New work is being prepared. Check back soon.",
-    servicesLabel: "What we bring to the table", servicesTitle: "Built around what you need.",
-    studioLabel: "A small studio with a wide lens", studioTitle: "Good work starts with good questions.",
-    studioBody: "NOVEX is an independent digital studio partnering with people who want to build something useful, distinctive and made to last. We stay close to the work, keep the process clear and care about what happens after launch.",
-    contactLabel: "Have something in mind?", contactTitle: "Let's make it real.", contactBody: "Tell us what you're working towards. We'll take it from there.",
-    name: "Your name", email: "Email address", company: "Company / brand", message: "Tell us about the project", send: "Send enquiry", sending: "Sending…", sent: "Thanks — your message is with us.", failed: "We couldn't send that just now. Please try again or email us.", config: "Contact form is not configured yet.", footer: "Independent by design.",
-  },
-  ar: {
-    eyebrow: "استوديو رقمي مستقل · سوريا وجميع أنحاء العالم",
-    nav: ["أعمالنا", "خدماتنا", "الاستوديو"], talk: "ابدأ مشروعك",
-    overline: "شريك رقمي برؤية أوضح",
-    heroA: "خلّي خطوتك", heroB: "القادمة تفرق.",
-    intro: "نجمع الاستراتيجية والتصميم والتقنية لصناعة تجارب رقمية تمنح المشاريع الطموحة حضوراً أقوى وفرصاً أكبر.",
-    workLabel: "نماذج من أعمالنا", workTitle: "أعمال مختارة", workNote: "مشاريع حقيقية. تنفيذ مدروس. بلا حشو.",
-    emptyWork: "نعمل حالياً على تجهيز أعمال جديدة. تابعنا قريباً.",
-    servicesLabel: "ما الذي نقدمه؟", servicesTitle: "حلول تبدأ من احتياجك.",
-    studioLabel: "استوديو صغير برؤية واسعة", studioTitle: "العمل الجيد يبدأ بالأسئلة الصحيحة.",
-    studioBody: "NOVEX استوديو رقمي مستقل يتعاون مع أشخاص وشركات يريدون بناء شيء عملي ومميز ويستمر. نبقى قريبين من تفاصيل العمل، ونحافظ على وضوح خطوات التنفيذ، ونهتم بما يحدث بعد الإطلاق.",
-    contactLabel: "عندك فكرة؟", contactTitle: "خلينا نحولها لواقع.", contactBody: "احكيلنا شو عم تخطط، ومنكمل معك من هون.",
-    name: "الاسم", email: "البريد الإلكتروني", company: "الشركة أو العلامة", message: "احكيلنا عن المشروع", send: "إرسال الطلب", sending: "جارٍ الإرسال…", sent: "شكراً، وصلتنا رسالتك.", failed: "ما قدرنا نرسل الرسالة حالياً. حاول مرة ثانية أو راسلنا عبر البريد.", config: "نموذج التواصل غير مهيأ حالياً.",
-    footer: "استقلالية في التفكير والتنفيذ.",
-  },
-};
-
-export default function Home() {
-  const [lang, setLang] = useState<Language>("en");
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [projects, setProjects] = useState<Project[]>([]);
-  const [serviceItems, setServiceItems] = useState<Service[]>(defaultServices as Service[]);
-  const [sending, setSending] = useState(false);
-  const [notice, setNotice] = useState("");
-  const c = copy[lang];
-  const rtl = lang === "ar";
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
-  }, [lang, rtl]);
-
-  useEffect(() => {
-    const db = supabase();
-    if (!db) return;
-    let alive = true;
-    Promise.all([
-      db.from("projects").select("id,slug,title,category,description,cover_image,live_url,content,featured,sort_order").eq("published", true).order("sort_order", { ascending: true }),
-      db.from("services").select("id,name,name_ar,description,description_ar,active,sort_order").eq("active", true).order("sort_order", { ascending: true }),
-    ]).then(([projectResult, serviceResult]) => {
-      if (!alive) return;
-      if (!projectResult.error && projectResult.data) setProjects(projectResult.data as Project[]);
-      if (!serviceResult.error && serviceResult.data?.length) setServiceItems(serviceResult.data as Service[]);
-    });
-    return () => { alive = false; };
-  }, []);
-
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (sending) return;
-    setSending(true); setNotice("");
-    const db = supabase();
-    if (!db) { setNotice(c.config); setSending(false); return; }
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const { error } = await db.from("inquiries").insert({
-      name: String(values.get("name") || "").trim(),
-      email: String(values.get("email") || "").trim(),
-      company: String(values.get("company") || "").trim() || null,
-      message: String(values.get("message") || "").trim(),
-      status: "new",
-    });
-    if (error) setNotice(c.failed);
-    else { setNotice(c.sent); form.reset(); }
-    setSending(false);
-  }
-
-  return (
-    <main className={rtl ? "site rtl" : "site"} dir={rtl ? "rtl" : "ltr"}>
-      <div className="announcement"><span>{c.eyebrow}</span><span className="availability"><i /> {rtl ? "استراتيجية · تصميم · تقنية" : "Available for select projects"}</span></div>
-      <header className="header shell">
-        <a className="brand" href="#top" aria-label="NOVEX Studio"><img src="/novex-logo.jpg" alt="NOVEX Studio" /></a>
-        <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <a href="#work" onClick={() => setMenuOpen(false)}>{c.nav[0]}</a><a href="#capabilities" onClick={() => setMenuOpen(false)}>{c.nav[1]}</a><a href="#studio" onClick={() => setMenuOpen(false)}>{c.nav[2]}</a>
-        </nav>
-        <div className="header-actions"><button className="language" onClick={() => setLang(rtl ? "en" : "ar")} aria-label="Change language">{rtl ? "EN" : "عربي"}</button><a className="header-cta" href="#contact">{c.talk}<MoveUpRight size={15}/></a><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button></div>
-      </header>
-
-      <section className="hero shell" id="top">
-        <div className="hero-copy"><span className="eyebrow"><b>01</b> / {c.overline}</span><h1>{c.heroA}<br/><span>{c.heroB}</span></h1><div className="hero-bottom"><p>{c.intro}</p><a className="round-link" href="#work" aria-label="Explore work"><ArrowDown/></a></div></div>
-        <div className="hero-mark" aria-hidden="true"><div className="mark-frame"><span className="mark-small">N / X</span><span className="mark-main">N<span>.</span></span><span className="mark-caption">IDEAS INTO<br/>MOMENTUM</span><div className="mark-cross"/><div className="mark-orbit"/></div><span className="mark-index">NOVEX — 001</span></div>
-        <div className="hero-foot"><span>STRATEGY&nbsp; / &nbsp;DESIGN&nbsp; / &nbsp;TECHNOLOGY</span><span>SCROLL TO EXPLORE ↓</span></div>
-      </section>
-
-      <section className="statement"><div className="shell statement-inner"><span className="section-tag">THE NOVEX POINT OF VIEW</span><p>Digital should do<br/><em>more than look good.</em></p><span className="statement-aside">Clarity in thinking.<br/>Intent in every detail.</span></div></section>
-
-      <section className="work-section shell section-space" id="work"><div className="section-head"><div><span className="section-tag">02 / {c.workLabel}</span><h2>{c.workTitle}<span className="blue-period">.</span></h2></div><p>{c.workNote}</p></div>
-        {projects.length ? <div className="projects-grid">{projects.map((project, index) => <a className={`project-card project-${index % 3}`} href={`/work/${project.slug}`} key={project.id}><div className="project-art" style={project.cover_image ? { backgroundImage: `linear-gradient(#102d68aa, #102d68aa), url("${project.cover_image}")` } : undefined}><span className="project-count">0{index + 1}</span><span className="project-symbol">{project.title?.slice(0, 1) || "N"}<i>.</i></span><span className="project-open"><ArrowUpRight/></span><span className="project-art-caption">NOVEX SELECTED / {String(index + 1).padStart(2, "0")}</span></div><div className="project-info"><div><span>{project.category || "Digital experience"}</span><h3>{project.title}</h3><p>{project.description}</p></div><ArrowUpRight className="project-arrow"/></div></a>)}</div> : <div className="empty-work"><span>↗</span><p>{c.emptyWork}</p></div>}
-      </section>
-
-      <section className="capabilities section-space" id="capabilities"><div className="shell"><div className="section-head capabilities-head"><div><span className="section-tag">03 / {c.servicesLabel}</span><h2>{c.servicesTitle}</h2></div><span className="capabilities-note">01 — 04<br/>THINK / MAKE / BUILD</span></div><div className="capability-list">{serviceItems.map((service, index) => <article className="capability" key={service.id}><span className="capability-no">0{index + 1}</span><div><h3>{rtl ? service.name_ar || service.name : service.name}</h3><p>{rtl ? service.description_ar || service.description : service.description}</p></div><Plus className="capability-plus"/></article>)}</div></div></section>
-
-      <section className="studio shell section-space" id="studio"><div className="studio-graphic"><div className="studio-graphic-grid"/><span className="studio-graphic-word">N<span>.</span></span><span className="studio-graphic-label">MAKE IT<br/>MEAN SOMETHING</span><span className="studio-graphic-coord">NOVEX / STUDIO / 2026</span></div><div className="studio-content"><span className="section-tag">04 / {c.studioLabel}</span><h2>{c.studioTitle}</h2><p>{c.studioBody}</p><a className="under-link" href="#contact">{rtl ? "احكيلنا عن فكرتك" : "Tell us what you're thinking"}<ArrowUpRight size={17}/></a></div></section>
-
-      <section className="contact-section" id="contact"><div className="shell contact-layout"><div className="contact-intro"><span className="section-tag">05 / {c.contactLabel}</span><h2>{c.contactTitle}</h2><p>{c.contactBody}</p><a className="email-link" href="mailto:hello@novex.studio">hello@novex.studio <ArrowUpRight size={18}/></a><div className="contact-index">NOVEX STUDIO<br/>INDEPENDENT BY DESIGN.</div></div><form className="contact-form" onSubmit={submit}><label>{c.name}<input name="name" autoComplete="name" required maxLength={120}/></label><label>{c.email}<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>{c.company}<input name="company" autoComplete="organization" maxLength={160}/></label><label>{c.message}<textarea name="message" required rows={3} maxLength={5000}/></label><button className="send-button" type="submit" disabled={sending}>{sending ? c.sending : c.send}<ArrowUpRight size={18}/></button>{notice && <p className="form-notice" role="status">{notice}</p>}</form></div></section>
-      <footer className="footer shell"><a className="brand" href="#top"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="back-top" href="#top">↑</a></footer>
-    </main>
-  );
+const ease=[0.22,1,0.36,1] as const;
+const reveal={hidden:{opacity:0,y:34},show:{opacity:1,y:0,transition:{duration:.8,ease}}};
+const stagger={hidden:{opacity:0},show:{opacity:1,transition:{staggerChildren:.12}}};
+type Project={id:string;slug:string;title:string;category:string;description:string;cover_image?:string|null;featured?:boolean;live_url?:string};
+export default function Home(){
+ const[ar,setAr]=useState(false),[menu,setMenu]=useState(false),[projects,setProjects]=useState<Project[]>(defaultProjects as Project[]),[services,setServices]=useState<any[]>(defaultServices),[faq,setFaq]=useState(-1),[sending,setSending]=useState(false),[sent,setSent]=useState(false),[error,setError]=useState("");
+ const{scrollYProgress}=useScroll();const progress=useTransform(scrollYProgress,[0,1],[0,100]);
+ const tr=(en:string,aa:string)=>ar?aa:en;
+ useEffect(()=>{const db=supabase();if(!db)return;db.from("projects").select("*").eq("published",true).order("sort_order").then(({data})=>{if(data?.length)setProjects(data)});db.from("services").select("*").eq("active",true).order("sort_order").then(({data})=>{if(data?.length)setServices(data)});},[]);
+ async function submit(e:React.FormEvent<HTMLFormElement>){e.preventDefault();setSending(true);setError("");const f=new FormData(e.currentTarget),db=supabase();if(!db){setError(tr("The enquiry form is being configured. Please contact us through our social channels.","نموذج التواصل قيد الإعداد، تواصل معنا عبر حساباتنا الاجتماعية."));setSending(false);return;}const{error}=await db.from("inquiries").insert({name:f.get("name"),email:f.get("email"),company:f.get("company"),message:f.get("message")});if(error)setError(tr("Something went wrong. Please try again.","حدث خطأ، حاول مرة أخرى."));else{setSent(true);e.currentTarget.reset()}setSending(false);}
+ const faqs=ar?[["ما نوع المشاريع التي تعملون عليها؟","نصمم ونطور المواقع والمنصات الرقمية والمتاجر الإلكترونية وتجارب العلامات التجارية."],["كيف تبدأ آلية العمل؟","نبدأ بفهم أهدافك، ثم نحدد نطاق المشروع والاتجاه الإبداعي وخطة التنفيذ."],["هل تقدمون الدعم بعد الإطلاق؟","نعم، يمكن الاتفاق على الدعم والصيانة والتطوير المستمر بعد التسليم."]]:[["What kind of projects do you take on?","We design and build websites, digital platforms, e-commerce experiences and brand-led products."],["How does a project get started?","We begin with a discovery conversation, define the scope, then align on creative direction and delivery."],["Do you support projects after launch?","Yes. Ongoing support, maintenance and continuous improvements can be arranged around your needs."]];
+ return <main className={ar?"site rtl":"site"}>
+ <motion.div className="scroll-progress" style={{scaleX:progress}}/>
+ <header className="site-header"><div className="header-inner"><a href="#" className="brand"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a><nav className="desktop-nav"><a href="#work">{tr("Selected work","أعمالنا")}</a><a href="#capabilities">{tr("Capabilities","خدماتنا")}</a><a href="#studio">{tr("The studio","الاستوديو")}</a><a href="#contact">{tr("Contact","تواصل")}</a></nav><div className="header-actions"><button className="language" onClick={()=>setAr(!ar)}><Globe2 size={15}/>{ar?"EN":"AR"}</button><a className="header-cta" href="#contact">{tr("Start a project","ابدأ مشروعاً")}<MoveUpRight size={15}/></a><button className="menu-toggle" onClick={()=>setMenu(!menu)} aria-label="Toggle menu">{menu?<X/>:<Menu/>}</button></div></div><AnimatePresence>{menu&&<motion.nav className="mobile-nav" initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}>{[["#work",tr("Selected work","أعمالنا")],["#capabilities",tr("Capabilities","خدماتنا")],["#studio",tr("The studio","الاستوديو")],["#contact",tr("Contact","تواصل")]].map(([href,label])=><a href={href} key={href} onClick={()=>setMenu(false)}>{label}<ArrowUpRight size={18}/></a>)}</motion.nav>}</AnimatePresence></header>
+ <section className="hero"><div className="hero-noise"/><div className="hero-orbit orbit-one"/><div className="hero-orbit orbit-two"/><div className="container hero-content"><motion.div variants={stagger} initial="hidden" animate="show"><motion.div variants={reveal} className="eyebrow"><span className="eyebrow-dot"/> {tr("Independent digital studio · Est. for what’s next","استوديو رقمي مستقل · نصمم القادم")}</motion.div><motion.h1 variants={reveal}>{tr("We make digital","نصنع تجارب")}<br/><span className="hero-outline">{tr("feel","رقمية")}</span> <span className="hero-blue">{tr("different.","استثنائية.")}</span></motion.h1><motion.div variants={reveal} className="hero-bottom"><p>{tr("Strategy, design and technology — shaped into digital experiences that move ambitious businesses forward.","استراتيجية وتصميم وتقنية، نجمعها في تجارب رقمية تدفع أعمالك الطموحة إلى الأمام.")}</p><a href="#work" className="round-link" aria-label="Explore work"><ArrowDown size={20}/></a><div className="hero-index"><span>01 / 04</span><i/></div></motion.div></motion.div><div className="hero-side-note">{tr("THINK CLEAR. BUILD BOLD.","فكر بوضوح. نفّذ بجرأة.")}</div></div><div className="hero-bottom-line"><span>NOVEX® STUDIO</span><span>{tr("DESIGNING WHAT'S NEXT","نصمم القادم")}</span><span>35°N / 36°E</span></div></section>
+ <section className="intro-band"><div className="container intro-inner"><span className="eyebrow">{tr("A creative technology partner","شريكك الإبداعي والتقني")}</span><p>{tr("Not just another digital agency. A hands-on creative partner for brands ready to move with intention.","لسنا وكالة رقمية تقليدية، بل شريك إبداعي يعمل معك عن قرب لبناء علامة تتحرك بثقة وهدف.")}</p><a href="#studio" className="text-link">{tr("Get to know us","اكتشف الاستوديو")}<ArrowUpRight size={16}/></a></div></section>
+ <section className="section work-section" id="work"><div className="container"><div className="section-top"><div><span className="eyebrow"><span className="eyebrow-dot"/> 01 — {tr("Selected work","أعمال مختارة")}</span><h2>{tr("Proof, not promises.","النتائج، لا الوعود.")}</h2></div><p>{tr("A selection of ideas turned into purposeful digital experiences. Every detail has a reason to exist.","نماذج من أفكار تحولت إلى تجارب رقمية مدروسة. لكل تفصيل سبب وغاية.")}</p></div><div className="projects-grid">{projects.map((p,i)=><motion.a href={"/work/"+p.slug} className={"project-card project-"+(i+1)} key={p.id} initial={{opacity:0,y:45}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.18}} transition={{duration:.8,delay:i*.12,ease}}><div className={"project-visual visual-"+(i+1)}>{p.cover_image?<img src={p.cover_image} alt={p.title}/>:<div className="visual-composition"><span className="visual-kicker">NOVEX SELECT / 0{i+1}</span><strong>{p.title.split(" ")[0]}</strong><span className="visual-orbit"/><span className="visual-square"/></div>}<span className="project-arrow"><ArrowUpRight/></span></div><div className="project-meta"><div><span>{p.category}</span><h3>{p.title}</h3></div><span className="project-number">0{i+1}</span></div><p className="project-description">{p.description}</p></motion.a>)}</div><div className="work-foot"><span>{tr("A growing collection of ambitious collaborations.","مجموعة متجددة من الشراكات الطموحة.")}</span><a className="text-link" href="#contact">{tr("Have something in mind?","هل لديك فكرة؟")}<ArrowUpRight size={16}/></a></div></div></section>
+ <section className="manifesto"><div className="container manifesto-inner"><span className="eyebrow">{tr("The NOVEX point of view","رؤية NOVEX")}</span><h2>{tr("Good design gets attention.","التصميم الجيد يجذب الانتباه.")}<br/><span>{tr("Great digital thinking","والتفكير الرقمي الاستثنائي")}</span><br/>{tr("moves people.","يصنع التأثير.")}</h2><div className="manifesto-bottom"><span>02 — {tr("Our mindset","عقليتنا")}</span><p>{tr("We connect the dots between what your business needs, what people value and what technology makes possible.","نربط بين احتياجات عملك وما يقدّره الناس وما تتيحه التقنية من فرص.")}</p></div></div></section>
+ <section className="section capabilities-section" id="capabilities"><div className="container"><div className="section-top"><div><span className="eyebrow"><span className="eyebrow-dot"/> 02 — {tr("What we do","ماذا نقدم")}</span><h2>{tr("Built to make<br/>an impact.","نصنع فرقاً<br/>ملموساً.")}</h2></div><p>{tr("One connected team across strategy, design and development. No hand-offs. No unnecessary layers.","فريق واحد يجمع الاستراتيجية والتصميم والتطوير، دون حلقات زائدة أو تعقيد.")}</p></div><div className="capability-list">{services.map((s,i)=><motion.article className="capability" key={s.id} initial={{opacity:0,x:-25}} whileInView={{opacity:1,x:0}} viewport={{once:true}} transition={{duration:.65,delay:i*.08,ease}}><span className="cap-number">0{i+1}</span><h3>{ar?(s.name_ar||s.ar||s.name):s.name}</h3><p>{ar?(s.description_ar||s.descAr||s.description):s.description||s.desc}</p><ArrowUpRight className="cap-arrow"/></motion.article>)}</div></div></section>
+ <section className="studio-section" id="studio"><div className="container studio-grid"><div className="studio-left"><span className="eyebrow"><span className="eyebrow-dot"/> 03 — {tr("Inside the studio","داخل الاستوديو")}</span><div className="studio-symbol">N<span>.</span></div><span className="studio-caption">NOVEX® / DIGITAL STUDIO</span></div><div className="studio-copy"><h2>{tr("Curious by nature.<br/>Precise by design.","فضولنا لا يتوقف.<br/>ودقتنا تصنع الفرق.")}</h2><p>{tr("We explore, question and experiment before we create. We bring together creative thinking and technical craft to turn complex challenges into clear, confident digital products.","نستكشف ونسأل ونجرب قبل أن نصمم. نمزج التفكير الإبداعي بالمهارة التقنية لنحوّل التحديات المعقدة إلى منتجات رقمية واضحة وواثقة.")}</p><div className="studio-stats"><div><strong>01</strong><span>{tr("One connected vision","رؤية متكاملة")}</span></div><div><strong>∞</strong><span>{tr("Room to explore","مساحة للابتكار")}</span></div><div><strong>100%</strong><span>{tr("Intentional craft","تنفيذ مدروس")}</span></div></div></div></div></section>
+ <section className="section faq-section"><div className="container faq-grid"><div><span className="eyebrow"><span className="eyebrow-dot"/> 04 — FAQ</span><h2>{tr("A few things<br/>you might ask.","أسئلة قد<br/>تخطر ببالك.")}</h2></div><div className="faq-list">{faqs.map(([q,a],i)=><div className={"faq-item "+(faq===i?"open":"")} key={q}><button onClick={()=>setFaq(faq===i?-1:i)}><span>{q}</span><Plus size={19}/></button><AnimatePresence>{faq===i&&<motion.p initial={{height:0,opacity:0}} animate={{height:"auto",opacity:1}} exit={{height:0,opacity:0}}>{a}</motion.p>}</AnimatePresence></div>)}</div></div></section>
+ <section className="contact-section" id="contact"><div className="container"><div className="contact-heading"><span className="eyebrow"><span className="eyebrow-dot"/> 05 — {tr("Start a conversation","لنبدأ الحديث")}</span><h2>{tr("Have a good one?","لديك فكرة تستحق؟")}<br/><span>{tr("Let's make it real.","لنحوّلها إلى واقع.")}</span></h2></div><div className="contact-grid"><div className="contact-aside"><p>{tr("Tell us what you're thinking. The first step is a conversation, not a commitment.","شاركنا ما تفكر به. البداية محادثة، وليست التزاماً.")}</p><div className="contact-socials"><a href="https://www.instagram.com/" target="_blank" rel="noreferrer"><Instagram size={17}/> Instagram <ArrowUpRight size={14}/></a><a href="https://www.facebook.com/" target="_blank" rel="noreferrer"><Facebook size={17}/> Facebook <ArrowUpRight size={14}/></a></div></div><form className="contact-form" onSubmit={submit}><div className="form-row"><label>{tr("Your name","الاسم")}<input name="name" required placeholder={tr("How should we call you?","شو منناديك؟")}/></label><label>{tr("Email address","البريد الإلكتروني")}<input name="email" type="email" required placeholder="you@company.com"/></label></div><label>{tr("Company / brand","الشركة أو العلامة")}<input name="company" placeholder={tr("Where do you work? (optional)","اسم شركتك (اختياري)")}/></label><label>{tr("A little about your project","حدثنا عن مشروعك")}<textarea name="message" required placeholder={tr("What are you looking to create?","شو حابب نعمل معك؟")}/></label><button className="submit-button" disabled={sending}>{sending?tr("Sending...","جارٍ الإرسال"):tr("Send your enquiry","أرسل طلبك")}<span><ArrowUpRight size={18}/></span></button>{sent&&<p className="form-success">{tr("Message received. We'll be in touch.","وصلتنا رسالتك، سنتواصل معك قريباً.")}</p>}{error&&<p className="form-error">{error}</p>}</form></div></div></section>
+ <footer className="site-footer"><div className="container footer-top"><a href="#" className="footer-brand"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a><span>{tr("Independent by design. Connected by ideas.","مستقلون في التصميم، متصلون بالأفكار.")}</span><a className="back-top" href="#"><ArrowUp size={17}/>{tr("Back to top","للأعلى")}</a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} NOVEX STUDIO. ALL RIGHTS RESERVED.</span><span>DESIGNED WITH INTENT. BUILT FOR WHAT'S NEXT.</span><span>{tr("Digital experiences, thoughtfully made.","تجارب رقمية صُنعت بعناية.")}</span></div></footer>
+ </main>
 }
