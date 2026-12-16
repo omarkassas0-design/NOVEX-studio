@@ -92,7 +92,7 @@ export default function Home() {
     <main className={rtl ? "site rtl" : "site"} dir={rtl ? "rtl" : "ltr"}>
       <div className="announcement"><span>{c.eyebrow}</span><span className="availability"><i /> {rtl ? "استراتيجية · تصميم · تقنية" : "Available for select projects"}</span></div>
       <header className="header shell">
-        <a className="brand" href="#top" aria-label="NOVEX Studio"><img src="/novex-logo.svg" alt="NOVEX Studio" /></a>
+        <a className="brand" href="#top" aria-label="NOVEX Studio"><img src="/novex-logo.jpg" alt="NOVEX Studio" /></a>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <a href="#work" onClick={() => setMenuOpen(false)}>{c.nav[0]}</a><a href="#capabilities" onClick={() => setMenuOpen(false)}>{c.nav[1]}</a><a href="#studio" onClick={() => setMenuOpen(false)}>{c.nav[2]}</a>
         </nav>
@@ -116,7 +116,7 @@ export default function Home() {
       <section className="studio shell section-space" id="studio"><div className="studio-graphic"><div className="studio-graphic-grid"/><span className="studio-graphic-word">N<span>.</span></span><span className="studio-graphic-label">MAKE IT<br/>MEAN SOMETHING</span><span className="studio-graphic-coord">NOVEX / STUDIO / 2026</span></div><div className="studio-content"><span className="section-tag">04 / {c.studioLabel}</span><h2>{c.studioTitle}</h2><p>{c.studioBody}</p><a className="under-link" href="#contact">{rtl ? "احكيلنا عن فكرتك" : "Tell us what you're thinking"}<ArrowUpRight size={17}/></a></div></section>
 
       <section className="contact-section" id="contact"><div className="shell contact-layout"><div className="contact-intro"><span className="section-tag">05 / {c.contactLabel}</span><h2>{c.contactTitle}</h2><p>{c.contactBody}</p><a className="email-link" href="mailto:hello@novex.studio">hello@novex.studio <ArrowUpRight size={18}/></a><div className="contact-index">NOVEX STUDIO<br/>INDEPENDENT BY DESIGN.</div></div><form className="contact-form" onSubmit={submit}><label>{c.name}<input name="name" autoComplete="name" required maxLength={120}/></label><label>{c.email}<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>{c.company}<input name="company" autoComplete="organization" maxLength={160}/></label><label>{c.message}<textarea name="message" required rows={3} maxLength={5000}/></label><button className="send-button" type="submit" disabled={sending}>{sending ? c.sending : c.send}<ArrowUpRight size={18}/></button>{notice && <p className="form-notice" role="status">{notice}</p>}</form></div></section>
-      <footer className="footer shell"><a className="brand" href="#top"><img src="/novex-logo.svg" alt="NOVEX Studio"/></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="back-top" href="#top">↑</a></footer>
+      <footer className="footer shell"><a className="brand" href="#top"><img src="/novex-logo.jpg" alt="NOVEX Studio"/></a><span>© {new Date().getFullYear()} NOVEX STUDIO</span><span>{c.footer}</span><a className="back-top" href="#top">↑</a></footer>
     </main>
   );
 }
