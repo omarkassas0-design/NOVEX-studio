@@ -16,13 +16,13 @@ export const metadata: Metadata = {
     title: "NOVEX Studio — Digital work with a point of view",
     description:
       "Strategy, design and technology for distinctive digital experiences.",
-    images: [{ url: "/novex-logo.jpg", width: 1200, height: 630, alt: "NOVEX Studio" }],
+    images: [{ url: "/novex-approved-logo.jpg", width: 1200, height: 630, alt: "NOVEX Studio" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "NOVEX Studio — Independent Digital Studio",
     description: "Strategy, design and technology for distinctive digital experiences.",
-    images: ["/novex-logo.jpg"],
+    images: ["/novex-approved-logo.jpg"],
   },
   robots: { index: true, follow: true },
 };
