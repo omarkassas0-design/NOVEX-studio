@@ -1,3 +1,4 @@
+import "./admin.css";
 "use client";
 import{useEffect,useState}from"react";import{supabase}from"@/lib/supabase";import{LogOut,Plus,RefreshCw,LayoutDashboard,BriefcaseBusiness,Layers3,Inbox,Settings}from"lucide-react";
 type Tab="projects"|"services"|"inquiries"|"settings";

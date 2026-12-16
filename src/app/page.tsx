@@ -1,6 +1,5 @@
 "use client";
 import {useEffect,useState} from "react";
-import "./admin/admin.css";
 import {motion,useScroll,useTransform,AnimatePresence} from "framer-motion";
 import {ArrowUpRight,ArrowDown,ArrowUp,Globe2,Menu,X,Plus,MoveUpRight,Instagram,Facebook,Dribbble} from "lucide-react";
 import {services as defaultServices,projects as defaultProjects} from "@/lib/content";
