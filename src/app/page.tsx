@@ -63,7 +63,7 @@ export default function Home(){
     if(error)setNotice(c.failed);else{setNotice(c.sent);form.reset()}setSending(false);
   }
   const serviceNames=items.length?items.map((s)=>rtl?s.name_ar||s.name:s.name):c.servicesFallback;
-  const faqItems: [string,string][]=faqRows.length?faqRows.map((row:any)=>[rtl?row.question_ar||row.question:row.question,rtl?row.answer_ar||row.answer:row.answer]):c.faqs;
+  const faqItems=faqRows.length?faqRows.map((row:any)=>[rtl?row.question_ar||row.question:row.question,rtl?row.answer_ar||row.answer:row.answer]):c.faqs;
   const navIds=["work","services","studio","stack","faq"];
   return <main className={rtl?"site rtl":"site"} dir={rtl?"rtl":"ltr"}>
     <motion.div className="scroll-progress" style={{scaleX:scrollYProgress,transformOrigin:rtl?"right":"left"}}/>
